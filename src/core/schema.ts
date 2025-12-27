@@ -1,4 +1,4 @@
-import { DatasetAnalysis, FieldTypeAnalysis, TSLNFieldType } from './tsln-type-analyzer.util';
+import { DatasetAnalysis, FieldTypeAnalysis, TSLNFieldType } from './type-analyzer';
 
 /**
  * TSLN Schema Management
@@ -81,7 +81,7 @@ export function generateSchema(
       useRepeatMarkers: fieldAnalysis.useRepeatMarkers,
       repeatRate: fieldAnalysis.repeatRate,
       volatility: fieldAnalysis.volatility,
-      enumValues: fieldAnalysis.topValues?.slice(0, 10).map(tv => tv.value),
+      enumValues: fieldAnalysis.topValues?.slice(0, 10).map((tv: any) => tv.value),
     });
   }
 

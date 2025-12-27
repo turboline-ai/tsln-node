@@ -1,5 +1,5 @@
-import { convertToTSLN, compareFormats, decodeTSLN, estimateTSLNTokens } from './tsln-converter.util';
-import { BufferedDataPoint } from '../services/stream-buffer.service';
+import { convertToTSLN, compareFormats, decodeTSLN, estimateTSLNTokens } from '../src/core/converter';
+import { BufferedDataPoint } from '../src/types';
 
 /**
  * Unit tests for TSLN (Time-Series Lean Notation) converter

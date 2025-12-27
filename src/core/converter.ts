@@ -1,7 +1,6 @@
-import { BufferedDataPoint } from '../services/stream-buffer.service';
-import { OptimizationResult } from './data-optimizer.util';
-import { analyzeDataset, DatasetAnalysis } from './tsln-type-analyzer.util';
-import { generateSchema, generateSchemaHeader, TSLNSchema, getTSLNExplanation } from './tsln-schema.util';
+import { BufferedDataPoint } from '../types';
+import { analyzeDataset, DatasetAnalysis } from './type-analyzer';
+import { generateSchema, generateSchemaHeader, TSLNSchema, getTSLNExplanation } from './schema';
 
 /**
  * TSLN (Time-Series Lean Notation) Converter
@@ -65,7 +64,6 @@ export function convertToTSLN(
     maxStringLength,
     maxFields = 50,
     prioritizeCompression = true,
-    minRepeatForRLE = 3,
   } = options;
 
   if (dataPoints.length === 0) {
@@ -199,6 +197,23 @@ export function convertToTSLN(
   };
 }
 
+// Interface for optimization result - to be implemented based on specific optimization strategy
+interface OptimizationResult {
+  data: BufferedDataPoint[];
+  strategy: string;
+  originalCount: number;
+  optimizedCount: number;
+  reductionPercent: number;
+  statistics?: {
+    fields: Record<string, {
+      min: number;
+      max: number;
+      avg: number;
+      trend?: string;
+    }>;
+  };
+}
+
 /**
  * Convert optimized result to TSLN with metadata
  */
@@ -228,7 +243,8 @@ export function convertOptimizedToTSLN(
   if (optimizationResult.statistics) {
     lines.push('# Field Statistics:');
     for (const [field, stats] of Object.entries(optimizationResult.statistics.fields)) {
-      lines.push(`#   ${field}: min=${stats.min} max=${stats.max} avg=${stats.avg.toFixed(2)} trend=${stats.trend || 'stable'}`);
+      const fieldStats = stats as any;
+      lines.push(`#   ${field}: min=${fieldStats.min} max=${fieldStats.max} avg=${fieldStats.avg.toFixed(2)} trend=${fieldStats.trend || 'stable'}`);
     }
   }
 
@@ -246,7 +262,7 @@ export function convertOptimizedToTSLN(
 function encodeTimestamp(
   currentTime: number,
   baseTime: number,
-  previousTime: number,
+  _previousTime: number,
   mode: 'delta' | 'interval' | 'absolute',
   expectedInterval?: number,
   index?: number

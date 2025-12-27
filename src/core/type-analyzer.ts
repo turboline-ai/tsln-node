@@ -1,4 +1,4 @@
-import { BufferedDataPoint } from '../services/stream-buffer.service';
+import { BufferedDataPoint } from '../types';
 
 /**
  * TSLN Type Analyzer
