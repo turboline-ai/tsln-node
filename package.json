@@ -1,0 +1,54 @@
+{
+  "name": "@turboline/tsln",
+  "version": "1.0.0",
+  "description": "TSLN (Time-Series Lean Notation) - Ultra-compact serialization format for AI-optimized time-series data",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "demo": "ts-node examples/demo.ts",
+    "lint": "eslint . --ext .ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "tsln",
+    "time-series",
+    "serialization",
+    "compression",
+    "ai",
+    "llm",
+    "token-optimization",
+    "data-format"
+  ],
+  "author": "Turboline Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/turboline-ai/tsln-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/turboline-ai/tsln-node/issues"
+  },
+  "homepage": "https://github.com/turboline-ai/tsln-node#readme",
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {},
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
