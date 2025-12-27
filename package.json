@@ -1,6 +1,6 @@
 {
   "name": "@turboline-ai/tsln",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TSLN (Time-Series Lean Notation) - Ultra-compact serialization format for AI-optimized time-series data",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

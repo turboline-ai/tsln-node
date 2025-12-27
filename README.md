@@ -5,7 +5,7 @@
 [![npm version](https://badge.fury.io/js/%40turboline%2Ftsln.svg)](https://www.npmjs.com/package/@turboline/tsln)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 🎯 Overview
+## Overview
 
 TSLN achieves **74% token reduction** compared to JSON through intelligent compression strategies optimized for time-series data sent to Large Language Models (LLMs).
 
@@ -17,13 +17,13 @@ TSLN achieves **74% token reduction** compared to JSON through intelligent compr
 - **<50ms encoding** for 500 data points
 - **LLM-compatible** text-based format
 
-## 📦 Installation
+## Installation
 
 ```bash
 npm install @turboline/tsln
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ```typescript
 import { convertToTSLN, decodeTSLN } from '@turboline/tsln';
@@ -58,7 +58,7 @@ const decoded = decodeTSLN(result.tsln);
 console.log(decoded); // Original data restored
 ```
 
-## 📊 Performance
+## Performance
 
 ### Compression Results
 
@@ -82,7 +82,7 @@ console.log(decoded); // Original data restored
 
 **Annual Savings: $10,820 (74% reduction)**
 
-## 🔧 API Reference
+## API Reference
 
 ### `convertToTSLN(dataPoints, options?)`
 
@@ -141,7 +141,7 @@ console.log(`Best format: ${comparison.bestFormat}`);
 console.log(`Savings: ${comparison.savings}%`);
 ```
 
-## 📖 Configuration Options
+## Configuration Options
 
 ```typescript
 interface TSLNOptions {
@@ -163,7 +163,7 @@ interface TSLNOptions {
 }
 ```
 
-## 💡 How It Works
+## How It Works
 
 TSLN uses four key strategies:
 
@@ -172,7 +172,7 @@ TSLN uses four key strategies:
 3. **Repeat Markers**: `BTC, BTC, BTC` → `BTC, =, =`
 4. **Schema-First Design**: Define structure once, not per record
 
-## ✅ Use Cases
+## Use Cases
 
 ### Ideal For:
 - Real-time cryptocurrency/stock analytics
@@ -187,13 +187,13 @@ TSLN uses four key strategies:
 - Human-readable exports
 - Legacy system integration (without converters)
 
-## 📚 Documentation
+## Documentation
 
 - **[Full Specification](./docs/README.md)** - Complete technical specification
 - **[Quick Reference](./docs/Reference.md)** - Quick start guide with common patterns
 - **[GitHub Repository](https://github.com/turboline-ai/tsln-node)** - Source code and examples
 
-## 🧪 Testing
+## Testing
 
 Run the test suite:
 
@@ -207,21 +207,21 @@ Run the demo:
 npm run demo
 ```
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file for details
 
-## 🏢 About
+## About
 
 Developed by the Turboline team to reduce AI token costs by 74% for real-time analytics applications.
 
 **Contact:** dev@turboline.ai
 
-## 🔗 Links
+## Links
 
 - **NPM Package**: [@turboline/tsln](https://www.npmjs.com/package/@turboline/tsln)
 - **GitHub**: [turboline-ai/tsln-node](https://github.com/turboline-ai/tsln-node)
@@ -230,4 +230,4 @@ Developed by the Turboline team to reduce AI token costs by 74% for real-time an
 
 ---
 
-**Made with ❤️ by Turboline**
+**Made by Turboline**
