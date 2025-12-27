@@ -2,7 +2,7 @@
 
 **TSLN (Time-Series Lean Notation)** - Ultra-compact serialization format for AI-optimized time-series data
 
-[![npm version](https://badge.fury.io/js/%40turboline%2Ftsln.svg)](https://www.npmjs.com/package/@turboline/tsln)
+[![npm version](https://badge.fury.io/js/%40turboline%2Ftsln.svg)](https://www.npmjs.com/package/@turboline/tsln-node)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Overview
